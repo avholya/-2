@@ -1,0 +1,250 @@
+/* =============================================
+   Визитка 90×50 мм — двусторонняя
+   Шрифт: Inter (Google Fonts)
+   Цвета: #1E3A8A (синий), #4B5563 (серый), #F9FAFB (фон)
+   ============================================= */
+
+:root {
+  --blue: #1E3A8A;
+  --gray: #4B5563;
+  --light-bg: #F9FAFB;
+  --text-dark: #1F2937;
+  --text-muted: #6B7280;
+  --card-w: 90mm;
+  --card-h: 50mm;
+}
+
+/* ---------- RESET ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Roboto', Arial, Helvetica, sans-serif;
+  background: #E5E7EB;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 20mm;
+  padding: 15mm;
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- КАРТОЧКА ---------- */
+.card {
+  width: var(--card-w);
+  height: var(--card-h);
+  background: var(--light-bg);
+  border-radius: 2mm;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.63), 0 2px 8px rgba(0, 0, 0, 0.658);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- АКЦЕНТНАЯ ПОЛОСА ---------- */
+.accent-bar {
+  width: 100%;
+  height: 2.2mm;
+  background: linear-gradient(90deg, var(--blue) 0%, #2563EB 100%);
+  flex-shrink: 0;
+}
+
+.accent-bar-back {
+  background: linear-gradient(90deg, #2563EB 0%, var(--blue) 100%);
+}
+
+/* ---------- КОНТЕНТ ---------- */
+.card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 3mm 4.5mm 3mm 4.5mm;
+  overflow: hidden;
+}
+
+/* ==================
+   ЛИЦЕВАЯ СТОРОНА
+   ================== */
+
+.front-content {
+  justify-content: space-between;
+}
+
+/* Введение */
+.block-intro .name {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.block-intro .subtitle {
+  font-size: 6.5pt;
+  color: var(--gray);
+  font-weight: 500;
+  margin-top: 0.6mm;
+  letter-spacing: 0.02em;
+}
+
+/* Специализация */
+.block-mission p {
+  font-size: 10pt;
+  line-height: 1.45;
+  color: #ffffff;
+  background: var(--blue);
+  display: inline-block;
+  padding: 1mm 2.5mm;
+  border-radius: 1mm;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Цель */
+.block-goal p {
+  font-size: 6.5pt;
+  font-style: italic;
+  color: var(--gray);
+  line-height: 1.4;
+  padding-left: 2mm;
+  border-left: 0.6mm solid var(--blue);
+}
+
+/* Контакты (мини, лицевая) */
+.block-contacts-mini {
+  display: flex;
+  gap: 3mm;
+  flex-wrap: wrap;
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1mm;
+  font-size: 5.5pt;
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.contact-item .icon {
+  width: 2.8mm;
+  height: 2.8mm;
+  fill: var(--blue);
+  flex-shrink: 0;
+}
+
+/* ==================
+   ОБОРОТНАЯ СТОРОНА
+   ================== */
+
+.back-content {
+  justify-content: flex-start;
+  gap: 2mm;
+}
+
+/* Заголовки секций */
+.section-title {
+  font-size: 7pt;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 3mm;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Навыки */
+.skills-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8mm 3mm;
+}
+
+.skills-list li {
+  font-size: 5.8pt;
+  line-height: 1.4;
+  color: var(--text-dark);
+  padding-left: 2.5mm;
+  position: relative;
+}
+
+.skills-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.1mm;
+  width: 1.2mm;
+  height: 1.2mm;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+/* Проекты */
+.project-desc {
+  font-size: 5.5pt;
+  line-height: 1.45;
+  color: var(--text-muted);
+  padding-left: 2mm;
+  border-left: 0.5mm solid #D1D5DB;
+}
+
+/* Контакты (полные, оборот) */
+.block-contacts {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+  margin-top: auto;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2mm;
+}
+
+.contact-row .icon {
+  width: 2.8mm;
+  height: 2.8mm;
+  fill: var(--blue);
+  flex-shrink: 0;
+}
+
+.contact-row span {
+  font-size: 5.5pt;
+  color: var(--text-dark);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* ---------- ПЕЧАТЬ ---------- */
+@page {
+  size: 90mm 50mm;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: none;
+    padding: 0;
+    margin: 0;
+    gap: 0;
+  }
+
+  .card {
+    box-shadow: none;
+    border-radius: 0;
+    page-break-after: always;
+    page-break-inside: avoid;
+  }
+
+  .card:last-child {
+    page-break-after: auto;
+  }
+}
